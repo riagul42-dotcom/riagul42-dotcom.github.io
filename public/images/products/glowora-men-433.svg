@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+  <title id="title">Badger Shaving Brush</title>
+  <desc id="desc">Daily Mart MEN product illustration</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef4f8"/><stop offset="1" stop-color="#cedde7"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="white" stop-opacity=".92"/><stop offset=".52" stop-color="#4e748d" stop-opacity=".34"/><stop offset="1" stop-color="#4e748d" stop-opacity=".7"/></linearGradient>
+    <linearGradient id="mirror" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#cedde7"/><stop offset="1" stop-color="#4e748d" stop-opacity=".55"/></linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#2c485b" flood-opacity=".18"/></filter>
+  </defs>
+  <rect width="640" height="640" rx="36" fill="url(#bg)"/>
+  <circle cx="88" cy="112" r="118" fill="white" fill-opacity=".25"/>
+  <circle cx="574" cy="514" r="176" fill="#4e748d" fill-opacity=".08"/>
+  <path d="M494 83 Q548 48 584 91 Q545 137 494 83 Z" fill="white" fill-opacity=".28"/>
+  <path d="M62 482 Q97 426 143 465 Q126 521 62 482 Z" fill="#4e748d" fill-opacity=".1"/>
+  <text x="42" y="54" fill="#2c485b" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="4">DAILY MART</text>
+  <text x="598" y="52" text-anchor="end" fill="#2c485b" fill-opacity=".62" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2">MEN</text>
+  <ellipse cx="320" cy="507" rx="145" ry="28" fill="#2c485b" fill-opacity=".12"/>
+  <g transform="translate(320 319)" filter="url(#shadow)"><g transform="rotate(18)"><rect x="-25" y="-12" width="50" height="218" rx="22" fill="#2c485b"/><rect x="-31" y="113" width="62" height="44" rx="15" fill="#4e748d"/><path d="M-68 -20 Q-94 -101 0 -137 Q94 -101 68 -20 Q42 26 0 29 Q-42 26 -68 -20 Z" fill="#eef4f8" stroke="#2c485b" stroke-opacity=".2" stroke-width="3"/><path d="M-46 -102 Q-59.800000000000004 -55 -32.199999999999996 -18" fill="none" stroke="#4e748d" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/><path d="M-23 -102 Q-29.900000000000002 -55 -16.099999999999998 -18" fill="none" stroke="#4e748d" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/><path d="M0 -102 Q0 -55 0 -18" fill="none" stroke="#4e748d" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/><path d="M23 -102 Q29.900000000000002 -55 16.099999999999998 -18" fill="none" stroke="#4e748d" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/><path d="M46 -102 Q59.800000000000004 -55 32.199999999999996 -18" fill="none" stroke="#4e748d" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/><rect x="-32" y="46" width="64" height="55" rx="9" fill="#d9b777"/></g></g>
+  <text x="320" y="566" text-anchor="middle" fill="#2c485b" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2.4">SHAVING BRUSH</text>
+  <path d="M274 585 H366" stroke="#4e748d" stroke-opacity=".38" stroke-width="2"/>
+</svg>

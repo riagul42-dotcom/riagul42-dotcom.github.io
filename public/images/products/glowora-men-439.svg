@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+  <title id="title">Grooming Scissors Set</title>
+  <desc id="desc">Daily Mart MEN product illustration</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edf5f1"/><stop offset="1" stop-color="#cde1d7"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="white" stop-opacity=".92"/><stop offset=".52" stop-color="#4d806b" stop-opacity=".34"/><stop offset="1" stop-color="#4d806b" stop-opacity=".7"/></linearGradient>
+    <linearGradient id="mirror" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#cde1d7"/><stop offset="1" stop-color="#4d806b" stop-opacity=".55"/></linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#2e5142" flood-opacity=".18"/></filter>
+  </defs>
+  <rect width="640" height="640" rx="36" fill="url(#bg)"/>
+  <circle cx="88" cy="112" r="118" fill="white" fill-opacity=".25"/>
+  <circle cx="574" cy="514" r="176" fill="#4d806b" fill-opacity=".08"/>
+  <path d="M494 83 Q548 48 584 91 Q545 137 494 83 Z" fill="white" fill-opacity=".28"/>
+  <path d="M62 482 Q97 426 143 465 Q126 521 62 482 Z" fill="#4d806b" fill-opacity=".1"/>
+  <text x="42" y="54" fill="#2e5142" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="4">DAILY MART</text>
+  <text x="598" y="52" text-anchor="end" fill="#2e5142" fill-opacity=".62" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2">MEN</text>
+  <ellipse cx="320" cy="507" rx="145" ry="28" fill="#2e5142" fill-opacity=".12"/>
+  <g transform="translate(320 319)" filter="url(#shadow)"><g transform="rotate(16)"><circle cx="-69" cy="103" r="53" fill="none" stroke="#2e5142" stroke-width="18"/><circle cx="69" cy="103" r="53" fill="none" stroke="#4d806b" stroke-width="18"/><path d="M-42 73 L99 -154 L112 -126 L-15 93 Z" fill="#2e5142"/><path d="M42 73 L-99 -154 L-112 -126 L15 93 Z" fill="#4d806b"/><circle cx="0" cy="60" r="17" fill="#d9b777"/></g></g>
+  <text x="320" y="566" text-anchor="middle" fill="#2e5142" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2.4">GROOMING SCISSORS</text>
+  <path d="M274 585 H366" stroke="#4d806b" stroke-opacity=".38" stroke-width="2"/>
+</svg>

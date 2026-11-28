@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daily Mart Android APK download">
+  <meta name="theme-color" content="#4b2035">
+  <title data-i18n="download.pageTitle">Daily Mart Android APK ডাউনলোড</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/i18n.js" defer></script>
+  <script src="/download.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --wine: #4b2035;
+      --wine-dark: #351526;
+      --rose: #b94769;
+      --blush: #fff1f3;
+      --cream: #fffaf7;
+      --ink: #33242a;
+      --muted: #75636a;
+      --line: #ead9dd;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      background:
+        radial-gradient(circle at top left, rgba(185, 71, 105, .14), transparent 34rem),
+        linear-gradient(145deg, #fff7f3, #f8eef0);
+      color: var(--ink);
+      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, input, select { font: inherit; }
+
+    .download-card {
+      width: min(100%, 590px);
+      padding: clamp(25px, 5vw, 44px);
+      border: 1px solid rgba(75, 32, 53, .09);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, .94);
+      box-shadow: 0 24px 70px rgba(75, 32, 53, .13);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--wine);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 21px;
+      letter-spacing: -.4px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--wine);
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      font-size: 23px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin: 30px 0 10px;
+      color: var(--rose);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--wine-dark);
+      font-size: clamp(29px, 6vw, 40px);
+      line-height: 1.22;
+      letter-spacing: -1px;
+    }
+
+    .description {
+      margin: 15px 0 22px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .version {
+      display: inline-flex;
+      margin-bottom: 20px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--blush);
+      color: var(--wine);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .download-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      min-height: 58px;
+      padding: 14px 22px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--rose), var(--wine));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 17px;
+      box-shadow: 0 12px 24px rgba(185, 71, 105, .22);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .download-button:hover { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(185, 71, 105, .28); }
+    .download-button:focus-visible, .secondary-button:focus-visible, .copy-button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 3px solid rgba(185, 71, 105, .3);
+      outline-offset: 3px;
+    }
+
+    .download-button svg { width: 23px; height: 23px; flex: 0 0 auto; }
+    .requirement { margin: 11px 0 0; color: var(--muted); text-align: center; font-size: 13px; }
+
+    .share-box {
+      margin-top: 27px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--cream);
+    }
+
+    .share-title { margin: 0 0 11px; color: var(--wine); font-size: 14px; font-weight: 800; }
+    .share-row { display: flex; gap: 9px; }
+
+    .share-row input {
+      min-width: 0;
+      flex: 1;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .copy-button, .secondary-button {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+      color: var(--wine);
+      cursor: pointer;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .copy-button { flex: 0 0 auto; padding: 10px 13px; font-size: 13px; }
+    .copy-button:hover, .secondary-button:hover { background: var(--blush); }
+    .copy-status { min-height: 19px; margin: 8px 0 0; color: var(--rose); font-size: 12px; }
+
+    .install-box { margin-top: 27px; }
+    .install-box h2 { margin: 0 0 12px; color: var(--wine-dark); font-size: 19px; }
+    .install-box ol { margin: 0; padding-left: 23px; color: var(--muted); line-height: 1.9; }
+    .install-box li { padding-left: 4px; margin: 5px 0; }
+
+    .page-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 29px;
+      padding-top: 21px;
+      border-top: 1px solid var(--line);
+    }
+
+    .secondary-button { padding: 10px 14px; font-size: 13px; }
+    .language-switch { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+    .language-switch select { padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--wine); }
+
+    .temporary-note {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .share-row { flex-direction: column; }
+      .copy-button { min-height: 42px; }
+      .page-footer { align-items: stretch; flex-direction: column; }
+      .language-switch { justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <main class="download-card">
+    <a class="brand" href="/" data-i18n-aria="header.brandHomeAria" aria-label="Daily Mart হোম">
+      <span class="brand-mark">D</span>
+      <span data-i18n="brand.name">Daily Mart</span>
+    </a>
+
+    <span class="eyebrow" data-i18n="nav.androidApp">অ্যান্ড্রয়েড অ্যাপ</span>
+    <h1 data-i18n="download.heading">Daily Mart Android অ্যাপ</h1>
+    <p class="description" data-i18n="download.description">আপনার কম্পিউটার বা মোবাইল ব্রাউজার থেকে Daily Mart-এর Android APK ডাউনলোড করুন।</p>
+    <span class="version" id="download-version">সংস্করণ 1.6</span>
+
+    <a class="download-button" href="/Daily-Mart-Android-debug.apk" download="Daily-Mart-Android-debug.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path>
+      </svg>
+      <span data-i18n="download.button">APK ডাউনলোড করুন</span>
+    </a>
+    <p class="requirement" data-i18n="download.requirement">Android 6.0 বা তার পরের সংস্করণ প্রয়োজন।</p>
+
+    <section class="share-box" aria-labelledby="share-title">
+      <h2 class="share-title" id="share-title" data-i18n="download.shareTitle">এই ডাউনলোড লিংকটি অন্য ডিভাইসে খুলুন</h2>
+      <div class="share-row">
+        <input id="download-url" type="text" readonly data-i18n-aria="download.shareTitle" aria-label="এই ডাউনলোড লিংকটি অন্য ডিভাইসে খুলুন">
+        <button class="copy-button" id="copy-link" type="button" data-i18n="download.copyLink">লিংক কপি করুন</button>
+      </div>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="install-box" aria-labelledby="install-title">
+      <h2 id="install-title" data-i18n="download.installTitle">ইনস্টল করার নিয়ম</h2>
+      <ol>
+        <li data-i18n="download.installStep1">ডাউনলোড করা APK ফাইলটি খুলুন।</li>
+        <li data-i18n="download.installStep2">প্রয়োজনে “অজানা সোর্স থেকে ইনস্টল” অনুমতি দিন।</li>
+        <li data-i18n="download.installStep3">Install চাপুন এবং Daily Mart খুলুন।</li>
+      </ol>
+    </section>
+
+    <div class="page-footer">
+      <a class="secondary-button" href="/" data-i18n="download.openWebsite">ওয়েবসাইট খুলুন</a>
+      <label class="language-switch">
+        <span data-i18n="common.language">ভাষা</span>
+        <select data-locale-select data-i18n-aria="common.selectLanguage" aria-label="ভাষা নির্বাচন করুন">
+          <option value="bn" data-i18n="common.bengali">বাংলা</option>
+          <option value="en" data-i18n="common.english">ইংরেজি</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="temporary-note" data-i18n="download.temporaryNote">এই লিংক অস্থায়ী HTTPS টানেলের; টানেল চালু থাকা পর্যন্ত কাজ করবে।</p>
+  </main>
+</body>
+</html>

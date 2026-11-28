@@ -1,0 +1,22 @@
+{
+  "name": "daily-mart",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daily Mart - Bangladeshi multi-brand online store",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seed.js",
+    "images": "node scripts/generate-product-images.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.4.1",
+    "express": "^5.1.0",
+    "multer": "^2.0.2"
+  }
+}

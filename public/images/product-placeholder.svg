@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffaf7"/>
+      <stop offset="1" stop-color="#f4dfe7"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="265" r="160" fill="#fff" opacity=".55"/>
+  <rect x="170" y="165" width="260" height="205" rx="24" fill="#fff" stroke="#d9bcc8" stroke-width="8"/>
+  <circle cx="260" cy="235" r="25" fill="#e9bfd0"/>
+  <path d="m192 332 72-67 48 43 39-34 59 58" fill="none" stroke="#b94769" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="300" y="438" text-anchor="middle" fill="#4b2035" font-family="Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="4">DAILY MART</text>
+  <text x="300" y="474" text-anchor="middle" fill="#927b86" font-family="Arial, sans-serif" font-size="14" letter-spacing="2">PRODUCT IMAGE</text>
+</svg>

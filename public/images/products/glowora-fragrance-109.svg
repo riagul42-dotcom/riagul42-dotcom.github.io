@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+  <title id="title">Citrus Zest Body Mist, 120ml</title>
+  <desc id="desc">Daily Mart FRAGRANCE product illustration</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6f0ff"/><stop offset="1" stop-color="#ddd0ef"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="white" stop-opacity=".92"/><stop offset=".52" stop-color="#6e4c91" stop-opacity=".34"/><stop offset="1" stop-color="#6e4c91" stop-opacity=".7"/></linearGradient>
+    <linearGradient id="mirror" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#ddd0ef"/><stop offset="1" stop-color="#6e4c91" stop-opacity=".55"/></linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#432d5c" flood-opacity=".18"/></filter>
+  </defs>
+  <rect width="640" height="640" rx="36" fill="url(#bg)"/>
+  <circle cx="88" cy="112" r="118" fill="white" fill-opacity=".25"/>
+  <circle cx="574" cy="514" r="176" fill="#6e4c91" fill-opacity=".08"/>
+  <path d="M494 83 Q548 48 584 91 Q545 137 494 83 Z" fill="white" fill-opacity=".28"/>
+  <path d="M62 482 Q97 426 143 465 Q126 521 62 482 Z" fill="#6e4c91" fill-opacity=".1"/>
+  <text x="42" y="54" fill="#432d5c" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="4">DAILY MART</text>
+  <text x="598" y="52" text-anchor="end" fill="#432d5c" fill-opacity=".62" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2">FRAGRANCE</text>
+  <ellipse cx="320" cy="507" rx="145" ry="28" fill="#432d5c" fill-opacity=".12"/>
+  <g transform="translate(320 319)" filter="url(#shadow)"><g>
+    <rect x="-74" y="-95" width="148" height="230" rx="28" fill="url(#glass)" stroke="#432d5c" stroke-opacity=".18" stroke-width="3"/>
+    <path d="M-52 -68 Q-52 -88 -31 -88 H31" fill="none" stroke="white" stroke-opacity=".7" stroke-width="8" stroke-linecap="round"/>
+    <rect x="-38" y="-142" width="76" height="48" rx="10" fill="#432d5c"/>
+    <rect x="-42" y="-170" width="84" height="30" rx="8" fill="#6e4c91"/>
+    <rect x="-54" y="-12" width="108" height="92" rx="12" fill="white" fill-opacity=".88"/>
+    <text x="0" y="18" text-anchor="middle" fill="#432d5c" font-size="13" font-weight="700" letter-spacing="2">DAILY</text>
+    <text x="0" y="42" text-anchor="middle" fill="#6e4c91" font-size="9" font-weight="600" letter-spacing="1">REFRESHING MIST</text>
+    <path d="M-42 61 H42" stroke="#6e4c91" stroke-opacity=".35"/><rect x="-34" y="-188" width="93" height="30" rx="8" fill="#432d5c"/><circle cx="65" cy="-188" r="7" fill="#6e4c91"/></g></g>
+  <text x="320" y="566" text-anchor="middle" fill="#432d5c" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2.4">REFRESHING MIST</text>
+  <path d="M274 585 H366" stroke="#6e4c91" stroke-opacity=".38" stroke-width="2"/>
+</svg>
