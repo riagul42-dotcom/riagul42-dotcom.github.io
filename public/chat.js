@@ -56,7 +56,7 @@
   async function request(path, options = {}) {
     const headers = { ...(options.headers || {}), 'X-Support-Token': token, 'X-Locale': supportI18n.getLocale() };
     if (options.body) headers['Content-Type'] = 'application/json';
-    const response = await fetch(path, { ...options, headers, credentials: 'same-origin' });
+    const response = await fetch(window.DailyMartApi(path), { ...options, headers, credentials: 'include' });
     let data;
     try { data = await response.json(); } catch { throw new Error(supportI18n.t('support.connectionError')); }
     if (!response.ok) {

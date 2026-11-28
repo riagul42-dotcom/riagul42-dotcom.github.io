@@ -62,7 +62,7 @@ function adminEscape(value) {
 }
 
 function adminImageSrc(image) {
-  return adminEscape(image || '/images/product-placeholder.svg');
+  return adminEscape(window.DailyMartAsset(image || '/images/product-placeholder.svg'));
 }
 
 function bn(value) {
@@ -159,7 +159,7 @@ async function adminApi(url, options = {}) {
   if (options.body && !(options.body instanceof FormData)) headers['Content-Type'] = 'application/json';
   let response;
   try {
-    response = await fetch(url, { ...options, headers, credentials: 'same-origin' });
+    response = await fetch(window.DailyMartApi(url), { ...options, headers, credentials: 'include' });
   } catch {
     throw new Error(adminI18n.t('common.connectionError'));
   }
@@ -647,7 +647,8 @@ function startAdminRealtime() {
   if (state.realtimeStarted || !state.user) return;
   state.realtimeStarted = true;
   if ('EventSource' in window) {
-    state.eventSource = new EventSource('/api/admin/notifications/stream');
+    state.eventSource = new EventSource(window.DailyMartApi('/api/admin/notifications/stream'));
+    state.eventSource.withCredentials = true;
     state.eventSource.addEventListener('notification', event => {
       try { receiveAdminNotification(JSON.parse(event.data)); } catch {}
     });

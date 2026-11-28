@@ -1,6 +1,7 @@
-const CACHE_NAME = 'daily-mart-shell-v19';
+const CACHE_NAME = 'daily-mart-shell-v20';
 const SHELL_ASSETS = [
   '/',
+  '/config.js',
   '/styles.css',
   '/i18n.js',
   '/app.js',
@@ -57,7 +58,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  if (url.pathname === '/i18n.js' || url.pathname === '/app.js' || url.pathname === '/chat.js' || url.pathname === '/admin.js' || url.pathname === '/styles.css' || url.pathname === '/admin.css') {
+  if (url.pathname === '/config.js' || url.pathname === '/i18n.js' || url.pathname === '/app.js' || url.pathname === '/chat.js' || url.pathname === '/admin.js' || url.pathname === '/styles.css' || url.pathname === '/admin.css') {
     event.respondWith(
       fetch(request).then(async response => {
         if (response.ok) {

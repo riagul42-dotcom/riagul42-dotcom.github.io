@@ -27,10 +27,15 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
+      - name: Configure API backend
+        env:
+          DAILY_MART_API_BASE: ${{ vars.DAILY_MART_API_BASE }}
+        run: node scripts/prepare-pages.js
+
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment

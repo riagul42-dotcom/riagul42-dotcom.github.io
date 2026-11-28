@@ -11,12 +11,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     i18n.apply(document);
     document.documentElement.lang = i18n.getLocale();
     localeSelect.value = i18n.getLocale();
-    document.getElementById('download-version').textContent = i18n.t('download.version', { version: '1.6' });
+    document.getElementById('download-version').textContent = i18n.t('download.version', { version: '1.7' });
     if (statusKey) copyStatus.textContent = i18n.t(statusKey);
   }
 
   try {
-    const response = await fetch('/api/config', { headers: { Accept: 'application/json' }, cache: 'no-store' });
+    const response = await fetch(window.DailyMartApi('/api/config'), { headers: { Accept: 'application/json' }, cache: 'no-store' });
     if (response.ok) {
       const config = await response.json();
       i18n.setContent(config.content || {});

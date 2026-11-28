@@ -26,6 +26,17 @@ initializeDatabase(DailyMartI18n.defaults);
 
 const app = express();
 const isProduction = process.env.NODE_ENV === 'production';
+const configuredOrigins = new Set(
+  String(process.env.APP_ORIGINS || '').split(',').map(value => {
+    try {
+      const url = new URL(value.trim());
+      return ['http:', 'https:'].includes(url.protocol) ? url.origin : '';
+    } catch {
+      return '';
+    }
+  }).filter(Boolean)
+);
+const crossOriginCookies = configuredOrigins.size > 0;
 const OTP_TTL_MS = 5 * 60 * 1000;
 const OTP_RESEND_MS = 60 * 1000;
 const OTP_MAX_ATTEMPTS = 5;
@@ -54,9 +65,35 @@ function contentText(key, vars = {}, locale = 'bn') {
   );
 }
 
+function isAllowedOrigin(req, origin) {
+  if (!origin) return true;
+  try {
+    const url = new URL(origin);
+    if (url.origin !== origin) return false;
+    return configuredOrigins.has(url.origin) || url.host === req.get('host');
+  } catch {
+    return false;
+  }
+}
+
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
 app.use((req, res, next) => {
+  const origin = req.get('Origin');
+  const originAllowed = isAllowedOrigin(req, origin);
+  res.setHeader('Vary', 'Origin');
+  if (origin && originAllowed) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Locale, X-Support-Token');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Max-Age', '600');
+  }
+  if (req.method === 'OPTIONS' && origin) {
+    return originAllowed
+      ? res.sendStatus(204)
+      : res.status(403).json({ error: contentText('error.forbidden', {}, requestLocale(req)) });
+  }
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -88,11 +125,7 @@ function rateLimit(maxRequests, windowMs) {
 function sameOrigin(req, res, next) {
   const origin = req.get('origin');
   if (!origin) return next();
-  try {
-    if (new URL(origin).host !== req.get('host')) {
-      return res.status(403).json({ error: contentText('error.forbidden', {}, requestLocale(req)) });
-    }
-  } catch {
+  if (!isAllowedOrigin(req, origin)) {
     return res.status(403).json({ error: contentText('error.forbidden', {}, requestLocale(req)) });
   }
   return next();
@@ -128,19 +161,22 @@ function getUser(req) {
   `).get(tokenHash, Date.now()) || null;
 }
 
+function sessionCookieOptions(req) {
+  return {
+    httpOnly: true,
+    sameSite: crossOriginCookies ? 'none' : 'lax',
+    secure: crossOriginCookies || req.secure,
+    path: '/'
+  };
+}
+
 function createSession(req, res, user) {
   const token = crypto.randomBytes(32).toString('hex');
   const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
   const maxAge = 7 * 24 * 60 * 60 * 1000;
   db.prepare('INSERT INTO sessions(token_hash, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)')
     .run(tokenHash, user.id, Date.now() + maxAge, new Date().toISOString());
-  res.cookie('daily_mart_session', token, {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: req.secure,
-    maxAge,
-    path: '/'
-  });
+  res.cookie('daily_mart_session', token, { ...sessionCookieOptions(req), maxAge });
 }
 
 function destroySession(req, res) {
@@ -149,8 +185,8 @@ function destroySession(req, res) {
     const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
     db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(tokenHash);
   }
-  res.clearCookie('daily_mart_session', { httpOnly: true, sameSite: 'lax', secure: req.secure, path: '/' });
-  res.clearCookie('glowora_session', { httpOnly: true, sameSite: 'lax', secure: req.secure, path: '/' });
+  res.clearCookie('daily_mart_session', sessionCookieOptions(req));
+  res.clearCookie('glowora_session', sessionCookieOptions(req));
 }
 
 function requireAuth(req, res, next) {
